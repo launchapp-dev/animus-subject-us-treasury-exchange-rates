@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-us-treasury-exchange-rates"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "U.S. Treasury Fiscal Data exchange rates subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-us-treasury-exchange-rates"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "us_treasury.exchange_rate/list",
+  "us_treasury.exchange_rate/get",
+  "us_treasury.exchange_rate/schema",
+  "health/check",
+]
+subject_kinds = ["us_treasury.exchange_rate"]
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_API_URL"
+description = "Optional Treasury Fiscal Data API URL. Defaults to https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_FIELDS"
+description = "Optional comma-separated Fiscal Data fields to request."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_FILTER"
+description = "Optional Fiscal Data filter expression, such as country:eq:Canada."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_SORT"
+description = "Optional Fiscal Data sort expression. Defaults to -record_date,country."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_QUERY"
+description = "Optional local text query over rate metadata."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_COUNTRY"
+description = "Optional local country filter such as Canada."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_CURRENCY"
+description = "Optional local currency filter such as Dollar."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_RECORD_DATE"
+description = "Optional local record date filter in YYYY-MM-DD format."
+required = false
+
+[[env]]
+key = "US_TREASURY_EXCHANGE_RATES_LIMIT"
+description = "Optional list page size from 1 to 10000. Defaults to 100."
+required = false
